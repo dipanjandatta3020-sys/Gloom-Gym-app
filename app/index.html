@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <meta name="description" content="Gloom Gym — Fitness Coach App for managing clients, exercise programs, and diet plans." />
+  <title>Gloom Gym</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ============================
+     AUTH SCREEN
+     ============================ -->
+<div class="app-container" id="auth-container">
+  <div class="auth-screen">
+    <div class="auth-brand">
+      <div class="auth-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11"/><path d="M17.5 17.5h-11"/><path d="M4 10h2v4H4z"/><path d="M18 10h2v4h-2z"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M7 10h10v4H7z"/></svg>
+      </div>
+      <h1 class="auth-title">Gloom Gym</h1>
+      <p class="auth-subtitle">Fitness Coach Platform</p>
+    </div>
+    <form class="auth-form" id="auth-form" autocomplete="off">
+      <div class="auth-input-group">
+        <label for="auth-email">Email</label>
+        <div class="auth-input-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <input type="email" id="auth-email" placeholder="you@example.com" required />
+        </div>
+      </div>
+      <div class="auth-input-group">
+        <label for="auth-password">Password</label>
+        <div class="auth-input-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <input type="password" id="auth-password" placeholder="Min 6 characters" required minlength="6" />
+        </div>
+      </div>
+      <p class="auth-error" id="auth-error"></p>
+      <button type="submit" class="cta-button auth-submit-btn" id="auth-submit-btn">Log In</button>
+    </form>
+    <p class="auth-toggle">
+      <span id="auth-toggle-text">Don't have an account?</span>
+      <button type="button" id="auth-toggle-btn" class="auth-toggle-link">Sign Up</button>
+    </p>
+  </div>
+</div>
+
+
+<!-- ============================
+     MAIN APP
+     ============================ -->
+<div class="app-container" id="app" style="display:none;">
+
+  <!-- SCREEN 1 — CLIENTS -->
+  <section class="screen active" id="screen-clients">
+    <header class="screen-header">
+      <button class="icon-btn" id="btn-3dot-menu" aria-label="More options">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="5" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+      </button>
+      <h1>Clients</h1>
+      <div class="header-actions">
+        <button class="icon-btn" aria-label="Search">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button class="icon-btn accent" id="btn-add-client" aria-label="Add client">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="screen-content no-scrollbar">
+      <div id="client-list"></div>
+      <div id="client-list-empty" class="empty-list" style="display:none;">
+        <div class="empty-list-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <p>No clients yet.<br/>Tap <strong>+</strong> to add your first client.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SCREEN 2 — EXERCISE -->
+  <section class="screen" id="screen-exercise">
+    <div class="screen-header-centered"><h1>Exercise Programs</h1></div>
+    <div class="screen-content no-scrollbar">
+      <h2 class="section-title">Your Programs</h2>
+      <div id="workout-list"></div>
+      <div id="workout-list-empty" class="empty-list" style="display:none;">
+        <div class="empty-list-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6.5 6.5h11"/><path d="M17.5 17.5h-11"/><path d="M4 10h2v4H4z"/><path d="M18 10h2v4h-2z"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M7 10h10v4H7z"/></svg>
+        </div>
+        <p>No programs yet.<br/>Create your first training program below.</p>
+      </div>
+      <div class="empty-state">Create and manage training programs<br/>for your clients.</div>
+      <div style="margin-top:32px;"><div class="cta-wrapper">
+        <button class="cta-button" id="btn-create-exercise">Create Training Program</button>
+      </div></div>
+      <div style="height:40px;"></div>
+    </div>
+    <div class="bottom-fade"></div>
+  </section>
+
+
+  <!-- SCREEN 3 — DIET -->
+  <section class="screen" id="screen-diet">
+    <div class="screen-header-centered"><h1>Diet Plans</h1></div>
+    <div class="screen-content no-scrollbar">
+      <h2 class="section-title">Your Diet Plans</h2>
+      <div id="diet-list"></div>
+      <div id="diet-list-empty" class="empty-list" style="display:none;">
+        <div class="empty-list-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 2l1 1"/><path d="M7 6l-1.5 1.5"/><circle cx="11" cy="11" r="2"/><path d="m21 2-8 8"/><path d="M17 6V3h3"/></svg>
+        </div>
+        <p>No diet plans yet.<br/>Create your first diet plan below.</p>
+      </div>
+      <div class="empty-state">Create and manage personalized<br/>diet plans for your clients.</div>
+      <div style="margin-top:32px;"><div class="cta-wrapper">
+        <button class="cta-button" id="btn-create-diet">Create Diet Plan</button>
+      </div></div>
+      <div style="height:40px;"></div>
+    </div>
+    <div class="bottom-fade"></div>
+  </section>
+
+
+  <!-- SCREEN 4 — PROFILE -->
+  <section class="screen" id="screen-profile">
+    <div class="screen-header-centered"><h1>Profile</h1></div>
+    <div class="screen-content no-scrollbar">
+      <div class="profile-section">
+        <div class="profile-avatar-wrap">
+          <div class="profile-avatar-ring" id="profile-avatar-ring" style="cursor:pointer;" title="Tap to change photo">
+            <div id="profile-avatar-placeholder" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--bg-alt);border-radius:50%;">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.5" style="width:40px;height:40px;"><path d="M19 21v-2a4 4 0 00-4-4H9a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <input type="file" id="profile-photo-input" accept="image/*" style="display:none;" />
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:8px;">
+          <h2 class="profile-name" id="profile-user-name" style="cursor:pointer;" title="Click to edit">User</h2>
+          <button id="btn-edit-name" style="background:none;border:none;cursor:pointer;padding:4px;color:var(--text-muted);">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><path d="M12 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.375 2.625a2.121 2.121 0 113 3L12 15l-4 1 1-4z"/></svg>
+          </button>
+        </div>
+        <p class="profile-role" id="profile-user-email">email@example.com</p>
+      </div>
+      <button class="profile-menu-item" id="btn-manage-templates">
+        <div class="icon-circle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.375 2.625a2.121 2.121 0 113 3L12 15l-4 1 1-4z"/></svg></div>
+        <div class="menu-text"><h3>Manage Templates</h3><p>Custom Templates</p></div>
+        <div class="card-chevron"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+      </button>
+      <button class="profile-menu-item" id="btn-settings">
+        <div class="icon-circle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.22 2h-.44a2 2 0 00-2 2v.18a2 2 0 01-1 1.73l-.43.25a2 2 0 01-2 0l-.15-.08a2 2 0 00-2.73.73l-.22.38a2 2 0 00.73 2.73l.15.1a2 2 0 011 1.72v.51a2 2 0 01-1 1.74l-.15.09a2 2 0 00-.73 2.73l.22.38a2 2 0 002.73.73l.15-.08a2 2 0 012 0l.43.25a2 2 0 011 1.73V20a2 2 0 002 2h.44a2 2 0 002-2v-.18a2 2 0 011-1.73l.43-.25a2 2 0 012 0l.15.08a2 2 0 002.73-.73l.22-.39a2 2 0 00-.73-2.73l-.15-.08a2 2 0 01-1-1.74v-.5a2 2 0 011-1.74l.15-.09a2 2 0 00.73-2.73l-.22-.38a2 2 0 00-2.73-.73l-.15.08a2 2 0 01-2 0l-.43-.25a2 2 0 01-1-1.73V4a2 2 0 00-2-2z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <div class="menu-text"><h3>Settings</h3></div>
+        <div class="card-chevron"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+      </button>
+      <button class="profile-menu-item" id="btn-help-support">
+        <div class="icon-circle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+        <div class="menu-text"><h3>Help &amp; Support</h3></div>
+        <div class="card-chevron"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+      </button>
+      <button class="logout-btn" id="logout-btn">Log Out</button>
+    </div>
+  </section>
+
+
+  <!-- SCREEN 5 — CLIENT DETAIL (Timeline) -->
+  <section class="screen" id="screen-client-detail">
+    <header class="screen-header">
+      <button class="icon-btn" id="btn-back-clients" aria-label="Back">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <h1 id="detail-client-name">Client</h1>
+      <div class="header-actions">
+        <button class="icon-btn" id="btn-delete-client" aria-label="Delete client" style="color:#e74c3c;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="screen-content no-scrollbar">
+      <!-- Client header card -->
+      <div class="detail-hero" id="detail-hero"></div>
+
+      <!-- Timeline -->
+      <h2 class="section-title" style="margin-top:20px;">Activity Timeline</h2>
+      <div id="detail-timeline"></div>
+      <div id="detail-timeline-empty" style="display:none;">
+        <p style="color:var(--text-muted); font-size:13px; text-align:center; padding:24px;">No workouts or diets yet for this client.</p>
+      </div>
+
+      <!-- Quick add buttons -->
+      <div style="display:flex; gap:12px; margin-top:20px;">
+        <button class="cta-button-small" id="btn-add-workout-detail" style="flex:1;">+ Workout</button>
+        <button class="cta-button-small" id="btn-add-diet-detail" style="flex:1;">+ Diet Plan</button>
+      </div>
+      <div style="height:100px;"></div>
+    </div>
+  </section>
+
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav" id="bottom-nav">
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-tab="clients" aria-label="Clients">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        <span>Clients</span>
+      </button>
+      <button class="nav-tab" data-tab="exercise" aria-label="Exercise">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 6.5h11"/><path d="M17.5 17.5h-11"/><path d="M4 10h2v4H4z"/><path d="M18 10h2v4h-2z"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M7 10h10v4H7z"/></svg>
+        <span>Exercise</span>
+      </button>
+      <button class="nav-tab" data-tab="diet" aria-label="Diet">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2l1 1"/><path d="M7 6l-1.5 1.5"/><circle cx="11" cy="11" r="2"/><path d="m21 2-8 8"/><path d="M17 6V3h3"/><path d="M14 4.5C11.22 2 7.27 2.13 4.7 4.7a7.07 7.07 0 000 10 7.07 7.07 0 0010 0c2.57-2.57 2.7-6.52.7-9.3"/><path d="m9 15 3.5-3.5"/></svg>
+        <span>Diet</span>
+      </button>
+      <button class="nav-tab" data-tab="profile" aria-label="Profile">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 00-4-4H9a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profile</span>
+      </button>
+    </div>
+    <div class="home-indicator"></div>
+  </nav>
+</div>
+
+
+<!-- ============================
+     CONTEXT MENU (floating)
+     ============================ -->
+<div class="ctx-overlay" id="ctx-overlay" style="display:none;">
+  <div class="ctx-menu" id="ctx-menu"></div>
+</div>
+
+
+<!-- ============================
+     3-DOT MENU (dropdown)
+     ============================ -->
+<div class="ctx-overlay" id="dot-menu-overlay" style="display:none;">
+  <div class="ctx-menu dot-menu" id="dot-menu">
+    <button class="ctx-item" data-action="sort-recent">Sort by Recent</button>
+    <button class="ctx-item" data-action="sort-name">Sort by Name</button>
+    <div class="ctx-divider"></div>
+    <button class="ctx-item" data-action="show-archived">Show Archived</button>
+  </div>
+</div>
+
+
+<!-- ============================
+     MODAL (multi-step)
+     ============================ -->
+<div class="modal-overlay" id="modal-overlay" style="display:none;">
+  <div class="app-container modal-container">
+    <div class="modal-inner">
+      <div class="modal-header">
+        <h2 id="modal-title">Title</h2>
+        <button class="icon-btn" id="modal-close" aria-label="Close">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <!-- Step indicators -->
+      <div class="step-dots" id="step-dots" style="display:none;">
+        <span class="step-dot active"></span>
+        <span class="step-dot"></span>
+        <span class="step-dot"></span>
+      </div>
+      <form class="modal-form" id="modal-form">
+        <div id="modal-body"></div>
+        <p class="auth-error" id="modal-error"></p>
+        <div class="modal-actions" id="modal-actions">
+          <button type="submit" class="cta-button" id="modal-submit">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
